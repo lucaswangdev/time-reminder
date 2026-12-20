@@ -36,28 +36,30 @@
 
 ---
 
-## 构建与安装
+## 下载安装
 
-### 运行单元测试
+### 方式一：直接下载安装包（推荐，无需安装 Rust）
+
+前往 [GitHub Releases](https://github.com/lucaswangdev/time-reminder/releases/latest) 下载最新的 `TimeReminder-*-macos-arm64.dmg`（适用于 Apple Silicon M1/M2/M3/M4 Mac，约 4.6 MB）：
+
+1. 双击打开 `.dmg`，将 **TimeReminder.app** 拖入 `Applications` 文件夹；
+2. 首次打开若 macOS 提示「无法验证开发者」或「已损坏」（因开源免费项目未购买 Apple 开发者公证），在终端执行一次以下命令后即可正常打开：
 
 ```bash
+xattr -cr /Applications/TimeReminder.app
+```
+
+### 方式二：从源码构建（Intel Mac 或开发者）
+
+```bash
+# 运行单元测试
 cargo test --workspace
-```
 
-### 打包 macOS `.app`
-
-```bash
+# 构建 .app 包（产物：target/release/TimeReminder.app）
 bash scripts/bundle.sh
-```
 
-打包完成后生成 `target/release/TimeReminder.app`（已内嵌 `AppIcon.icns` 并完成 ad-hoc 签名）：
-
-```bash
-# 直接运行
-open "target/release/TimeReminder.app"
-
-# 安装到应用程序目录
-cp -R "target/release/TimeReminder.app" /Applications/
+# 或直接打包 .dmg 安装镜像（产物：target/release/TimeReminder-*.dmg）
+bash scripts/dmg.sh
 ```
 
 ---
