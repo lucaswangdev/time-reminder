@@ -40,8 +40,12 @@
 
 ### 方式一：直接下载安装包（推荐，无需安装 Rust）
 
-前往 [GitHub Releases](https://github.com/lucaswangdev/time-reminder/releases/latest) 下载最新的 `TimeReminder-*-macos-arm64.dmg`（适用于 Apple Silicon M1/M2/M3/M4 Mac，约 4.6 MB）：
+前往 [GitHub Releases](https://github.com/lucaswangdev/time-reminder/releases/latest) 按芯片架构下载对应的 `.dmg` 安装包（约 4.6–4.9 MB）：
 
+- **Apple Silicon（M1 / M2 / M3 / M4）**：`TimeReminder-*-macos-arm64.dmg`
+- **Intel Mac**：`TimeReminder-*-macos-x86_64.dmg`
+
+安装步骤：
 1. 双击打开 `.dmg`，将 **TimeReminder.app** 拖入 `Applications` 文件夹；
 2. 首次打开若 macOS 提示「无法验证开发者」或「已损坏」（因开源免费项目未购买 Apple 开发者公证），在终端执行一次以下命令后即可正常打开：
 
@@ -49,17 +53,19 @@
 xattr -cr /Applications/TimeReminder.app
 ```
 
-### 方式二：从源码构建（Intel Mac 或开发者）
+### 方式二：从源码构建
 
 ```bash
 # 运行单元测试
 cargo test --workspace
 
-# 构建 .app 包（产物：target/release/TimeReminder.app）
+# 构建当前架构 .app 包（产物：target/release/TimeReminder.app）
 bash scripts/bundle.sh
 
-# 或直接打包 .dmg 安装镜像（产物：target/release/TimeReminder-*.dmg）
-bash scripts/dmg.sh
+# 打包 .dmg 安装镜像（支持指定架构）
+bash scripts/dmg.sh                       # 当前本机架构
+bash scripts/dmg.sh aarch64-apple-darwin  # Apple Silicon (arm64)
+bash scripts/dmg.sh x86_64-apple-darwin   # Intel (x86_64)
 ```
 
 ---

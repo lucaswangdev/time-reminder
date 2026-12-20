@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # 构建 release 二进制并打包成 macOS .app（菜单栏应用，不显示 Dock 图标，不弹终端）
-# 用法：scripts/bundle.sh
-# 产物：target/release/TimeReminder.app
+# 用法：
+#   bash scripts/bundle.sh                       # 构建当前本机架构
+#   bash scripts/bundle.sh aarch64-apple-darwin  # 指定 Apple Silicon
+#   bash scripts/bundle.sh x86_64-apple-darwin   # 指定 Intel
+# 产物：target/release/TimeReminder.app（指定 target 时位于 target/<target>/release/TimeReminder.app）
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -12,22 +15,30 @@ DISPLAY_NAME="起来活动一下"
 BIN_NAME="time-reminder"
 BUNDLE_ID="dev.local.time-reminder"
 MIN_MACOS="11.0"
+TARGET="${1:-}"
 
 # 从 workspace Cargo.toml 读取版本号
 VERSION="$(sed -n '/^\[workspace.package\]/,/^\[/{s/^version[[:space:]]*=[[:space:]]*"\(.*\)"/\1/p;}' Cargo.toml | head -n1)"
 VERSION="${VERSION:-0.1.0}"
 
-echo "==> cargo build --release"
-cargo build --release -p "$BIN_NAME"
+if [ -n "$TARGET" ]; then
+    echo "==> cargo build --release --target $TARGET"
+    cargo build --release --target "$TARGET" -p "$BIN_NAME"
+    OUT_DIR="$ROOT/target/$TARGET/release"
+else
+    echo "==> cargo build --release"
+    cargo build --release -p "$BIN_NAME"
+    OUT_DIR="$ROOT/target/release"
+fi
 
-APP_DIR="$ROOT/target/release/$APP_NAME.app"
+APP_DIR="$OUT_DIR/$APP_NAME.app"
 CONTENTS="$APP_DIR/Contents"
 
 echo "==> 生成 $APP_DIR"
 rm -rf "$APP_DIR"
 mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources"
 
-cp "$ROOT/target/release/$BIN_NAME" "$CONTENTS/MacOS/$BIN_NAME"
+cp "$OUT_DIR/$BIN_NAME" "$CONTENTS/MacOS/$BIN_NAME"
 chmod +x "$CONTENTS/MacOS/$BIN_NAME"
 
 if [ -f "$ROOT/assets/AppIcon.icns" ]; then
