@@ -2,6 +2,15 @@
 
 一款安静、克制的 macOS 菜单栏久坐提醒应用，采用 Rust + `iced 0.14` 原生构建，无 Dock 图标、低资源占用，支持 **Anthropic 暖羊皮纸日间主题** 与 **暖炭黑夜间主题** 一键切换。
 
+<p align="center">
+  <img src="assets/screenshot-light.png" alt="日间模式 · Anthropic 暖羊皮纸主题" width="46%" />
+  &nbsp;&nbsp;
+  <img src="assets/screenshot-dark.png" alt="夜间模式 · Anthropic 暖炭黑主题" width="46%" />
+</p>
+<p align="center">
+  <sub>左：日间暖羊皮纸主题（#FAF9F5 + #D97757）｜右：夜间暖炭黑主题（#191817 + #D97757）</sub>
+</p>
+
 ---
 
 ## 核心特性
